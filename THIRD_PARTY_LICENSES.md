@@ -239,7 +239,7 @@ PackageDownloadLocation: git+ssh://github.com/tauri-apps/tauri.git
 Creator: Person: Daniel Thompson-Yvetot
 ```
 
-## @tauri-apps/plugin-clipboard-manager 2.5.0(MIT OR Apache-2.0) / @tauri-apps/plugin-opener 2.7.2(MIT OR Apache-2.0)
+## @tauri-apps/plugin-clipboard-manager 2.5.0(MIT OR Apache-2.0) / @tauri-apps/plugin-opener 2.7.3(MIT OR Apache-2.0)
 
 LICENSE.spdx:
 
@@ -519,7 +519,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-## aho-corasick 1.1.5(Unlicense OR MIT) / byteorder 1.5.0(Unlicense OR MIT) / jiff 0.2.41(Unlicense OR MIT) / jiff-core 0.1.4(Unlicense OR MIT) / memchr 2.8.3(Unlicense OR MIT) / walkdir 2.5.0(Unlicense/MIT)
+## aho-corasick 1.1.5(Unlicense OR MIT) / byteorder 1.5.0(Unlicense OR MIT) / jiff 0.2.46(Unlicense OR MIT) / jiff-core 0.1.8(Unlicense OR MIT) / memchr 2.8.3(Unlicense OR MIT) / walkdir 2.5.0(Unlicense/MIT)
 
 COPYING:
 
@@ -584,7 +584,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-## alloc-no-stdlib 3.0.0(BSD-3-Clause) / brotli-decompressor 6.3.0(BSD-3-Clause/MIT)
+## alloc-no-stdlib 3.0.0(BSD-3-Clause) / brotli-decompressor 6.3.2(BSD-3-Clause/MIT)
 
 LICENSE:
 
@@ -622,7 +622,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## anyhow 1.0.104(MIT OR Apache-2.0) / dtoa 1.0.11(MIT OR Apache-2.0) / dyn-clone 1.0.20(MIT OR Apache-2.0) / erased-serde 0.4.11(MIT OR Apache-2.0) / itoa 1.0.19(MIT OR Apache-2.0) / proc-macro2 1.0.107(MIT OR Apache-2.0) / quote 1.0.47(MIT OR Apache-2.0) / ref-cast 1.0.27(MIT OR Apache-2.0) / ref-cast-impl 1.0.27(MIT OR Apache-2.0) / rustc-hash 2.1.3(Apache-2.0 OR MIT) / semver 1.0.28(MIT OR Apache-2.0) / serde 1.0.229(MIT OR Apache-2.0) / serde-untagged 0.1.9(MIT OR Apache-2.0) / serde_core 1.0.229(MIT OR Apache-2.0) / serde_derive 1.0.229(MIT OR Apache-2.0) / serde_derive_internals 0.29.1(MIT OR Apache-2.0) / serde_json 1.0.154(MIT OR Apache-2.0) / serde_repr 0.1.21(MIT OR Apache-2.0) / syn 2.0.119(MIT OR Apache-2.0) / syn 3.0.9(MIT OR Apache-2.0) / thiserror 2.0.21(MIT OR Apache-2.0) / thiserror-impl 2.0.21(MIT OR Apache-2.0) / typeid 1.0.3(MIT OR Apache-2.0)
+## anyhow 1.0.104(MIT OR Apache-2.0) / dtoa 1.0.11(MIT OR Apache-2.0) / dyn-clone 1.0.20(MIT OR Apache-2.0) / erased-serde 0.4.11(MIT OR Apache-2.0) / itoa 1.0.19(MIT OR Apache-2.0) / proc-macro2 1.0.107(MIT OR Apache-2.0) / quote 1.0.47(MIT OR Apache-2.0) / ref-cast 1.0.27(MIT OR Apache-2.0) / ref-cast-impl 1.0.27(MIT OR Apache-2.0) / rustc-hash 2.1.3(Apache-2.0 OR MIT) / semver 1.0.28(MIT OR Apache-2.0) / serde 1.0.229(MIT OR Apache-2.0) / serde-untagged 0.1.9(MIT OR Apache-2.0) / serde_core 1.0.229(MIT OR Apache-2.0) / serde_derive 1.0.229(MIT OR Apache-2.0) / serde_derive_internals 0.29.1(MIT OR Apache-2.0) / serde_json 1.0.154(MIT OR Apache-2.0) / serde_repr 0.1.21(MIT OR Apache-2.0) / syn 2.0.119(MIT OR Apache-2.0) / syn 3.0.10(MIT OR Apache-2.0) / thiserror 2.0.21(MIT OR Apache-2.0) / thiserror-impl 2.0.21(MIT OR Apache-2.0) / typeid 1.0.3(MIT OR Apache-2.0)
 
 LICENSE-APACHE:
 
@@ -2253,7 +2253,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## brotli 9.1.1(BSD-3-Clause AND MIT)
+## brotli 9.1.3(BSD-3-Clause AND MIT)
 
 LICENSE.BSD-3-Clause:
 
@@ -4694,7 +4694,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-## crc32fast 1.5.4(MIT OR Apache-2.0)
+## crc32fast 1.5.5(MIT OR Apache-2.0)
 
 LICENSE-APACHE:
 
@@ -6624,7 +6624,7 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
   defined by the Mozilla Public License, v. 2.0.
 ```
 
-## ctor 1.0.13(Apache-2.0 OR MIT)
+## ctor 1.0.14(Apache-2.0 OR MIT)
 
 LICENSE-APACHE:
 
@@ -9463,7 +9463,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## form_urlencoded 1.2.2(MIT OR Apache-2.0)
+## form_urlencoded 1.2.3(MIT OR Apache-2.0)
 
 LICENSE-APACHE:
 
@@ -12202,7 +12202,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## idna 1.1.0(MIT OR Apache-2.0) / percent-encoding 2.3.2(MIT OR Apache-2.0) / url 2.5.8(MIT OR Apache-2.0)
+## idna 1.1.0(MIT OR Apache-2.0) / percent-encoding 2.3.2(MIT OR Apache-2.0) / url 2.5.9(MIT OR Apache-2.0)
 
 LICENSE-APACHE:
 
@@ -14589,7 +14589,7 @@ Permission is granted to anyone to use this software for any purpose, including 
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-## mio 1.2.4(MIT)
+## mio 1.2.5(MIT)
 
 LICENSE:
 
@@ -20163,7 +20163,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## tauri-plugin-clipboard-manager 2.5.0(Apache-2.0 OR MIT) / tauri-plugin-global-shortcut 2.4.1(Apache-2.0 OR MIT) / tauri-plugin-opener 2.7.2(Apache-2.0 OR MIT)
+## tauri-plugin-clipboard-manager 2.5.0(Apache-2.0 OR MIT) / tauri-plugin-global-shortcut 2.4.1(Apache-2.0 OR MIT) / tauri-plugin-opener 2.7.3(Apache-2.0 OR MIT)
 
 LICENSE.spdx:
 
@@ -23706,7 +23706,7 @@ OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
 WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 ```
 
-## wry 0.57.1(Apache-2.0 OR MIT)
+## wry 0.57.2(Apache-2.0 OR MIT)
 
 LICENSE-APACHE:
 
