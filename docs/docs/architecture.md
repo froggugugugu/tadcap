@@ -148,7 +148,7 @@ src/                          # フロントエンド(Vanilla TS + Canvas)
 scripts/
 ├── latency-summary.mjs       # NFR-001中間計測ログ([tadcap:latency]行)の集計スクリプト(依存追加なし、T11)
 ├── gen-third-party-licenses.mjs # 依存のライセンス全文 THIRD_PARTY_LICENSES.md の生成・照合(`npm run licenses` / `licenses:check`、依存追加なし)
-├── cargo-cooldown.mjs       # v1.2.1: Cargo.lock の公開 7 日未満の版を互換範囲の古い版へ戻す(`npm run deps:cooldown`、index.crates.io の pubtime を参照、依存追加なし)。テストは同階層の cargo-cooldown.test.mjs(`npm run test:scripts`)
+├── cargo-cooldown.mjs       # v1.2.1: Cargo.lock の公開 7 日未満の版を互換範囲の古い版へ戻す(`npm run deps:cooldown`、index.crates.io の pubtime を参照、依存追加なし)。`--baseline=<更新前の Cargo.lock>` で、戻せない版を更新前の版へ退避(だめなら丸ごと据え置き + 警告、exit 0)。テストは同階層の cargo-cooldown.test.mjs(`npm run test:scripts`)
 └── mask-eval-fixtures.mjs    # 自動マスキングの評価用画像と正解 eval/masking/ の生成・自己検査(AM-T05、既存の Playwright のみ)
 eval/masking/                 # 自動マスキングの評価セット(架空データのみ。MASK_EVAL_SET で選ぶ)
 ├── pages/                    # 本番(規則の調整に使う)の架空画面の HTML(正解を <span data-mask="種類/細分"> で囲む。トークン形は実行時に組み立てる)

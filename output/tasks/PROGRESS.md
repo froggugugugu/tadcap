@@ -141,6 +141,14 @@
 
 ## 4. セッションログ(新しいものを上に)
 
+### 2026-12-10 — 週次依存更新 CI の失敗(11/30・12/7)を直し、PR チェックと脆弱性通知を足す
+
+- **状況**: weekly-deps は 11/16・11/23 に成功(v1.2.2・v1.2.3 のタグまで自動)。11/30・12/7 は `cargo-cooldown` が若い版を戻せず exit 1 で停止(11/30: tauri 系 12 クレートが同時公開で相互に版固定 / 12/7: `pin-project-lite` 0.2.7〜0.2.18 が全て yank され 0.2.19 だけが残った)。止まると監査も npm 更新も走らない
+- **対応**: `scripts/cargo-cooldown.mjs` に `--baseline=<更新前の Cargo.lock>`。戻せない版は更新前の版へ退避(yank 済みでも `--precise` で戻せる)、それも無理なら Cargo.lock を丸ごと据え置き `::warning` を出して exit 0。未確認の若い版は残さない方針は維持。`weekly-deps.yml` が更新前の Cargo.lock を渡す / PR 用 `.github/workflows/ci.yml`(監査 + release.yml と同じチェック、読取専用)を追加
+- **人間の決定**: 公開は release 環境の手動承認のまま / Dependabot alerts と security updates を有効化 / push して weekly-deps を手動実行
+- **検証**: `npm run test:scripts` 7 pass / actionlint 指摘 0 / 実依存で `--days=9`(pin-project-lite 0.2.19 → 0.2.17 へ退避)と、細工した baseline(丸ごと据え置き、内容一致・exit 0)を確認
+- **申し送り**: v1.2.2・v1.2.3 の release 実行が承認待ちのまま(未承認の実行は 30 日で失効)。`pin-project-lite` の一斉 yank の理由は未確認
+
 ### 2026-11-14 — v1.2.1: セキュリティ・サプライチェーンの見直しと週次の依存更新 CI
 
 - **人間の指示**: セキュリティ・サプライチェーン(CVE・最新/安定版)の観点で包括的に見直して対応し、リビルド・プッシュ。週 1 回チェックしてビルド&プッシュする CI を構築。人間の回答: 最新の適用は 7 日のクールダウンを入れる / 更新があれば自動リリース

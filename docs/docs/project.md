@@ -38,7 +38,7 @@ npm run dist:mac           # 配布物 release/Tadcap-<版>-arm64.dmg / .zip(APP
 
 リリース: 3 ファイル(`package.json`・`src-tauri/tauri.conf.json`・`src-tauri/Cargo.toml`)の版を揃えてコミット → `git tag v<版>` → タグを push。`.github/workflows/release.yml` が検証して GitHub Releases に公開し、`scripts/install.sh`(紹介ページから配信)が最新版を入れる。
 release.yml は Environment `release` の Secrets で Developer ID 署名 + 公証し、公証されていなければ失敗する。手順と Secrets は `docs/release-notarization.md`。
-週次の依存更新: `.github/workflows/weekly-deps.yml`(毎週月曜 03:17 UTC)が公開 7 日以上の版へ更新(脆弱性の修正は即時)→ 監査 → パッチ版上げ → release.yml と同じチェックを読取専用ジョブで行い、更新があれば別ジョブが lockfile・ライセンス一覧・版の行だけであることを検証して main とタグ `v<版>` を push し、release.yml を起動する(公開前に Environment `release` の承認が要る)。GitHub Actions の更新は `.github/dependabot.yml`(7 日クールダウンの PR)。
+週次の依存更新: `.github/workflows/weekly-deps.yml`(毎週月曜 03:17 UTC)が公開 7 日以上の版へ更新(脆弱性の修正は即時)→ 監査 → パッチ版上げ → release.yml と同じチェックを読取専用ジョブで行い、更新があれば別ジョブが lockfile・ライセンス一覧・版の行だけであることを検証して main とタグ `v<版>` を push し、release.yml を起動する(公開前に Environment `release` の承認が要る)。GitHub Actions の更新は `.github/dependabot.yml`(7 日クールダウンの PR)。 Cargo で 7 日未満の版を戻せないときは更新前の版へ退避し、それも無理なら Cargo.lock を据え置いて警告だけ出す(次回に持ち越し、npm 更新と監査は続行)。PR(Dependabot 含む)には `.github/workflows/ci.yml`(監査 + release.yml と同じチェック、読取専用・secrets なし)が走る。リポジトリ設定で Dependabot alerts / security updates を有効化(2026-12-10)。
 
 スモークテストコマンド(全タスク共通、ゲート3 決定):
 
