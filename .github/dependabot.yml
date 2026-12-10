@@ -1,6 +1,8 @@
 # GitHub Actions used by the workflows: weekly pull requests, only for releases at least 7 days old.
 # npm and Cargo are updated by .github/workflows/weekly-deps.yml (same 7-day rule); the workflow files themselves
 # cannot be pushed with GITHUB_TOKEN, so Actions go through Dependabot and are merged by hand.
+# Pull requests are checked by .github/workflows/ci.yml. Dependabot security updates (repository setting) open
+# pull requests for vulnerable npm / Cargo dependencies without the wait.
 # Dependabot keeps the commit-SHA pins and updates the version comment next to them.
 version: 2
 updates:

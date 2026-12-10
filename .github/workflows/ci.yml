@@ -1,0 +1,45 @@
+name: ci
+on:
+  pull_request:
+    branches: [main]
+
+# Checks for pull requests (Dependabot's weekly GitHub Actions updates included): the same checks as release.yml
+# and weekly-deps.yml, plus the dependency audit. Read-only and without secrets: a pull request from a fork or from
+# Dependabot gets nothing to sign or push with.
+# Actions are pinned to commit SHAs (version in the comment); the runner image is pinned too.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with: { node-version: 24 }
+      - name: Rust toolchain and cargo-audit (RustSec)
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy
+          rustup default stable
+          rustc --version
+          cargo install cargo-audit --locked --version 0.23.0
+      - run: npm ci --ignore-scripts
+      - name: Audit (fails on a known vulnerability)
+        run: |
+          npm audit --audit-level=low
+          npm audit signatures
+          (cd src-tauri && cargo audit)
+      - name: Checks (same as release.yml, plus the script tests)
+        run: |
+          npm run build
+          npm run test:run
+          npm run test:scripts
+          cargo test --locked --manifest-path src-tauri/Cargo.toml
+          cargo clippy --locked --manifest-path src-tauri/Cargo.toml -- -D warnings
+          npm run licenses:check
