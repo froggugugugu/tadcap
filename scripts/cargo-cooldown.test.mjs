@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
+  baselineVersion,
   indexPath,
   isYoung,
   parseIndexEntries,
@@ -86,4 +87,22 @@ test("代わりの版は互換系列で 7 日以上前・未 yank の最新版",
 test("戻せる版が無ければ null(依存元を戻した後に再試行する)", () => {
   const entries = parseIndexEntries(JSON.stringify({ vers: "0.29.0", pubtime: at(1) }));
   assert.equal(pickReplacement(entries, "0.29.0", CUTOFF), null);
+});
+
+test("戻せない版は、更新前の Cargo.lock にあった互換系列の版へ退避する", () => {
+  const base = [
+    { name: "pin-project-lite", version: "0.2.17" },
+    { name: "windows-sys", version: "0.59.0" },
+    { name: "windows-sys", version: "0.61.2" },
+    { name: "serde", version: "1.0.230" },
+  ];
+  // 古い版がすべて取り下げられていても、更新前の版には戻せる
+  assert.equal(baselineVersion(base, { name: "pin-project-lite", version: "0.2.19" }), "0.2.17");
+  // 同名の版が複数あるときは互換系列が同じものだけ
+  assert.equal(baselineVersion(base, { name: "windows-sys", version: "0.61.5" }), "0.61.2");
+  assert.equal(baselineVersion(base, { name: "windows-sys", version: "0.101.0" }), null);
+  // 更新前から入っていた版は確認済み(同じ版を返す)
+  assert.equal(baselineVersion(base, { name: "serde", version: "1.0.230" }), "1.0.230");
+  // 更新で新しく入ったクレートに退避先は無い
+  assert.equal(baselineVersion(base, { name: "brand-new", version: "0.1.0" }), null);
 });

@@ -53,8 +53,11 @@ jobs:
       - name: Update to versions at least ${{ env.COOLDOWN_DAYS }} days old
         run: |
           npm update --min-release-age="$COOLDOWN_DAYS" --ignore-scripts
+          # A crate that cannot be held back goes back to the version Cargo.lock had before the update; if even
+          # that fails, Cargo.lock is left as it was (with a warning) and the Cargo update waits for the next run.
+          cp src-tauri/Cargo.lock "$RUNNER_TEMP/Cargo.lock.before"
           cargo update --manifest-path src-tauri/Cargo.toml
-          node scripts/cargo-cooldown.mjs --days="$COOLDOWN_DAYS"
+          node scripts/cargo-cooldown.mjs --days="$COOLDOWN_DAYS" --baseline="$RUNNER_TEMP/Cargo.lock.before"
       # A fix for a known vulnerability is taken right away, without the wait.
       - name: Security fixes skip the cooldown
         run: |

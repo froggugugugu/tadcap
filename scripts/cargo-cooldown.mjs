@@ -4,6 +4,7 @@
 //   node scripts/cargo-cooldown.mjs            # 7 日(既定)で確かめ、若い版を戻す
 //   node scripts/cargo-cooldown.mjs --days=7   # 日数を指定する
 //   node scripts/cargo-cooldown.mjs --check    # 若い版が残っていれば exit 1(書き換えない)
+//   node scripts/cargo-cooldown.mjs --baseline=<更新前の Cargo.lock>   # 戻せないときの退避先(下記)
 //
 // 目的: 乗っ取られた版や壊れた版は公開後数日で取り下げ(yank)・告知されることが多いため、
 // 公開直後の版をすぐには取り込まない(npm 側は `npm update --min-release-age=7` で同じことをする)。
@@ -12,10 +13,14 @@
 // `pubtime` を持たない版は、index が公開日時を記録し始める前の古い版なので若い版として扱わない。
 // 戻せない版(依存元がその版を要求している)は、依存元も若いはずなので依存元を戻した後に再試行する。
 // 何回か繰り返しても若い版が残ったら exit 1 で止める(若い版を黙って通さない)。
+// `--baseline` があるときは止めずに退避する(週次 CI が 1 クレートのために止まり続けないようにする):
+//   1. 更新前の Cargo.lock にあった版へ戻す(古い版がすべて取り下げられていても、確認済みの版には戻せる)
+//   2. それでも若い版が残れば Cargo.lock を更新前の内容に丸ごと戻し、警告を出して exit 0(Cargo の更新は次回に持ち越す)
+// 更新前の Cargo.lock に既にある版は確認済みとして扱う。どちらの場合も、未確認の若い版は Cargo.lock に残らない。
 // 依存パッケージを追加せず、Node 標準機能だけで実装する。
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { copyFileSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const CRATES_IO = "registry+https://github.com/rust-lang/crates.io-index";
@@ -103,6 +108,18 @@ export function pickReplacement(entries, version, cutoffMs) {
   return candidates[0]?.vers ?? null;
 }
 
+/**
+ * 更新前の Cargo.lock(baseline)にあった版のうち、`pkg` の代わりに戻す先。
+ * 同じ版が baseline にあれば `pkg.version` 自身(確認済み)、互換系列の版があればその最新、無ければ null。
+ */
+export function baselineVersion(baselinePkgs, pkg) {
+  const same = baselinePkgs.filter((b) => b.name === pkg.name);
+  if (same.some((b) => b.version === pkg.version)) return pkg.version;
+  const compat = same.filter((b) => sameCompatSeries(b.version, pkg.version));
+  compat.sort((a, b) => compareSemver(b.version, a.version));
+  return compat[0]?.version ?? null;
+}
+
 async function fetchIndex(name) {
   const res = await fetch(`https://index.crates.io/${indexPath(name)}`, {
     headers: { "user-agent": "tadcap-cargo-cooldown (https://github.com/froggugugugu/tadcap)" },
@@ -140,18 +157,29 @@ async function main() {
   const days = Number(args.find((a) => a.startsWith("--days="))?.slice(7) ?? 7);
   if (!Number.isFinite(days) || days < 0) throw new Error("--days must be a non-negative number");
   const check = args.includes("--check");
+  const baselineArg = args.find((a) => a.startsWith("--baseline="))?.slice(11);
+  const baselinePath = baselineArg ? resolve(baselineArg) : null;
   const root = join(dirname(fileURLToPath(import.meta.url)), "..");
   const manifest = join(root, "src-tauri", "Cargo.toml");
   const lockPath = join(root, "src-tauri", "Cargo.lock");
   const cutoffMs = Date.now() - days * DAY_MS;
   const cache = new Map();
 
+  const precise = (p, to) => {
+    try {
+      execFileSync("cargo", ["update", "--manifest-path", manifest, "-p", `${p.name}@${p.version}`, "--precise", to], {
+        stdio: ["ignore", "ignore", "pipe"],
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  const done = () => console.log(`cargo-cooldown: every crate in Cargo.lock was published at least ${days} days ago`);
+
   for (let round = 1; round <= 8; round++) {
     const young = await findYoung(lockPath, cutoffMs, cache);
-    if (young.length === 0) {
-      console.log(`cargo-cooldown: every crate in Cargo.lock was published at least ${days} days ago`);
-      return;
-    }
+    if (young.length === 0) return done();
     if (check) {
       for (const p of young) console.log(`young: ${p.name}@${p.version}`);
       process.exit(1);
@@ -161,30 +189,52 @@ async function main() {
       const to = pickReplacement(cache.get(p.name), p.version, cutoffMs);
       if (!to) {
         console.log(`round ${round}: ${p.name}@${p.version}: no older compatible version, retry after its dependents`);
-        continue;
-      }
-      try {
-        execFileSync(
-          "cargo",
-          ["update", "--manifest-path", manifest, "-p", `${p.name}@${p.version}`, "--precise", to],
-          { stdio: ["ignore", "ignore", "pipe"] },
-        );
+      } else if (precise(p, to)) {
         console.log(`round ${round}: ${p.name} ${p.version} -> ${to}`);
         changed++;
-      } catch {
+      } else {
         // その版を要求する依存元が先に戻れば、次の回で戻せる
         console.log(`round ${round}: ${p.name}@${p.version} -> ${to} rejected by the resolver, retry later`);
       }
     }
     if (changed === 0) break;
   }
-  const left = await findYoung(lockPath, cutoffMs, cache);
+
+  let left = await findYoung(lockPath, cutoffMs, cache);
+  if (left.length && baselinePath) {
+    const base = parseLockPackages(readFileSync(baselinePath, "utf8"));
+    const unvetted = (list) => list.filter((p) => baselineVersion(base, p) !== p.version);
+    for (let round = 1; round <= 8 && unvetted(left).length; round++) {
+      let changed = 0;
+      for (const p of unvetted(left)) {
+        const to = baselineVersion(base, p);
+        if (to && precise(p, to)) {
+          console.log(`baseline round ${round}: ${p.name} ${p.version} -> ${to} (the version before the update)`);
+          changed++;
+        }
+      }
+      if (changed === 0) break;
+      left = await findYoung(lockPath, cutoffMs, cache);
+    }
+    left = unvetted(left);
+    if (left.length) {
+      const names = left.map((p) => `${p.name}@${p.version}`).join(", ");
+      copyFileSync(baselinePath, lockPath);
+      console.log(
+        `::warning title=cargo-cooldown::Cargo.lock was left as it was before the update: could not hold back ${names} (younger than ${days} days). The Cargo update is retried on the next run.`,
+      );
+      return;
+    }
+    if ((await findYoung(lockPath, cutoffMs, cache)).length === 0) return done();
+    console.log("cargo-cooldown: the remaining young crates are the versions Cargo.lock had before the update");
+    return;
+  }
   if (left.length) {
     for (const p of left) console.log(`still young: ${p.name}@${p.version}`);
     console.error(`cargo-cooldown: could not hold back ${left.length} crate(s) younger than ${days} days`);
     process.exit(1);
   }
-  console.log(`cargo-cooldown: every crate in Cargo.lock was published at least ${days} days ago`);
+  done();
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
