@@ -147,7 +147,9 @@
 - **対応**: `scripts/cargo-cooldown.mjs` に `--baseline=<更新前の Cargo.lock>`。戻せない版は更新前の版へ退避(yank 済みでも `--precise` で戻せる)、それも無理なら Cargo.lock を丸ごと据え置き `::warning` を出して exit 0。未確認の若い版は残さない方針は維持。`weekly-deps.yml` が更新前の Cargo.lock を渡す / PR 用 `.github/workflows/ci.yml`(監査 + release.yml と同じチェック、読取専用)を追加
 - **人間の決定**: 公開は release 環境の手動承認のまま / Dependabot alerts と security updates を有効化 / push して weekly-deps を手動実行
 - **検証**: `npm run test:scripts` 7 pass / actionlint 指摘 0 / 実依存で `--days=9`(pin-project-lite 0.2.19 → 0.2.17 へ退避)と、細工した baseline(丸ごと据え置き、内容一致・exit 0)を確認
-- **申し送り**: v1.2.2・v1.2.3 の release 実行が承認待ちのまま(未承認の実行は 30 日で失効)。`pin-project-lite` の一斉 yank の理由は未確認
+- **手動実行の結果**: 1 回目(run 48522287664)は退避処理を通過後、tauri 2.13 の `icon_as_template` 非推奨で `clippy -D warnings` が失敗 → `src-tauri/src/tray.rs` に `#[allow(deprecated)]`(2.12 / 2.13 の両方で通る。`icon_templated` への移行は未着手)。2 回目(run 48524205482)は成功し v1.2.4 を作成: cookie 0.18.3(RUSTSEC-2026-0594)・serde_json 1.0.157(RUSTSEC-2026-0649/0650/0659)・tauri 2.13.0。止まっていた 2 週間、main の Cargo.lock はこれらの既知の脆弱性を含んでいた。更新後の `cargo audit` は脆弱性 0(警告 4 件は許容済み)
+- **Dependabot**: 有効化直後に PR #1(setup-node 7.2.0)・#2(cookie 0.18.3、v1.2.4 で解消済み)が開いた。アラートは cookie と glib(GHSA-wrw7-89jp-8q8g)
+- **申し送り**: v1.2.2〜v1.2.4 の release 実行が承認待ちのまま(未承認の実行は 30 日で失効)。`pin-project-lite` の一斉 yank の理由は未確認
 
 ### 2026-11-14 — v1.2.1: セキュリティ・サプライチェーンの見直しと週次の依存更新 CI
 
