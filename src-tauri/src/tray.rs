@@ -182,6 +182,10 @@ pub(crate) fn build_tray(app: &App) -> tauri::Result<()> {
     // `src-tauri/icons/tray/` に同梱している(将来デザイン調整時の参照用)。
     let tray_icon = Image::from_bytes(include_bytes!("../icons/tray/viewfinder-arrow@2x.png"))?;
 
+    // tauri 2.13 で `icon_as_template` は非推奨になった(代わりの `icon_templated` は 2.13 以降にしか無い)。
+    // 週次の依存更新が tauri を 2.12 → 2.13 へ上げる前後どちらでも `clippy -D warnings` を通すため、
+    // ここだけ許可する。Cargo.lock が 2.13 以降になったら `icon_templated` へ移す。
+    #[allow(deprecated)]
     let builder = TrayIconBuilder::new()
         .menu(&menu)
         .icon(tray_icon)
