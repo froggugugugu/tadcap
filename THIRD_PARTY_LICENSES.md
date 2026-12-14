@@ -494,7 +494,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 ```
 
-## aho-corasick 1.1.5(Unlicense OR MIT) / byteorder 1.5.1(Unlicense OR MIT) / jiff 0.2.46(Unlicense OR MIT) / jiff 1.1.0(Unlicense OR MIT) / jiff-core 0.1.8(Unlicense OR MIT) / jiff-core 1.1.0(Unlicense OR MIT) / memchr 2.8.3(Unlicense OR MIT) / walkdir 2.5.1(Unlicense/MIT)
+## aho-corasick 1.1.5(Unlicense OR MIT) / byteorder 1.5.1(Unlicense OR MIT) / jiff 0.2.46(Unlicense OR MIT) / jiff 1.1.0(Unlicense OR MIT) / jiff-core 0.1.8(Unlicense OR MIT) / jiff-core 1.1.0(Unlicense OR MIT) / memchr 2.8.4(Unlicense OR MIT) / walkdir 2.5.1(Unlicense/MIT)
 
 COPYING:
 
@@ -559,7 +559,7 @@ OTHER DEALINGS IN THE SOFTWARE.
 For more information, please refer to <http://unlicense.org/>
 ```
 
-## alloc-no-stdlib 3.0.0(BSD-3-Clause) / brotli-decompressor 6.4.1(BSD-3-Clause/MIT)
+## alloc-no-stdlib 3.0.0(BSD-3-Clause) / brotli-decompressor 6.4.2(BSD-3-Clause/MIT)
 
 LICENSE:
 
@@ -597,7 +597,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## anyhow 1.0.105(MIT OR Apache-2.0) / dtoa 1.0.11(MIT OR Apache-2.0) / dyn-clone 1.0.20(MIT OR Apache-2.0) / erased-serde 0.4.11(MIT OR Apache-2.0) / itoa 1.0.19(MIT OR Apache-2.0) / proc-macro2 1.0.107(MIT OR Apache-2.0) / quote 1.0.47(MIT OR Apache-2.0) / ref-cast 1.0.27(MIT OR Apache-2.0) / ref-cast-impl 1.0.27(MIT OR Apache-2.0) / rustc-hash 2.1.3(Apache-2.0 OR MIT) / semver 1.0.28(MIT OR Apache-2.0) / serde 1.0.228(MIT OR Apache-2.0) / serde-untagged 0.1.9(MIT OR Apache-2.0) / serde_core 1.0.228(MIT OR Apache-2.0) / serde_derive 1.0.228(MIT OR Apache-2.0) / serde_derive_internals 0.29.1(MIT OR Apache-2.0) / serde_json 1.0.157(MIT OR Apache-2.0) / serde_repr 0.1.21(MIT OR Apache-2.0) / syn 2.0.119(MIT OR Apache-2.0) / syn 3.0.10(MIT OR Apache-2.0) / thiserror 2.0.21(MIT OR Apache-2.0) / thiserror-impl 2.0.21(MIT OR Apache-2.0) / typeid 1.0.3(MIT OR Apache-2.0)
+## anyhow 1.0.105(MIT OR Apache-2.0) / dtoa 1.0.11(MIT OR Apache-2.0) / dyn-clone 1.0.20(MIT OR Apache-2.0) / erased-serde 0.4.11(MIT OR Apache-2.0) / itoa 1.0.19(MIT OR Apache-2.0) / proc-macro2 1.0.107(MIT OR Apache-2.0) / quote 1.0.47(MIT OR Apache-2.0) / ref-cast 1.0.27(MIT OR Apache-2.0) / ref-cast-impl 1.0.27(MIT OR Apache-2.0) / rustc-hash 2.1.4(Apache-2.0 OR MIT) / semver 1.0.28(MIT OR Apache-2.0) / serde 1.0.228(MIT OR Apache-2.0) / serde-untagged 0.1.9(MIT OR Apache-2.0) / serde_core 1.0.228(MIT OR Apache-2.0) / serde_derive 1.0.228(MIT OR Apache-2.0) / serde_derive_internals 0.29.1(MIT OR Apache-2.0) / serde_json 1.0.157(MIT OR Apache-2.0) / serde_repr 0.1.21(MIT OR Apache-2.0) / syn 2.0.119(MIT OR Apache-2.0) / syn 3.0.10(MIT OR Apache-2.0) / thiserror 2.0.21(MIT OR Apache-2.0) / thiserror-impl 2.0.21(MIT OR Apache-2.0) / typeid 1.0.3(MIT OR Apache-2.0)
 
 LICENSE-APACHE:
 
@@ -2228,7 +2228,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## brotli 9.1.3(BSD-3-Clause AND MIT)
+## brotli 9.1.5(BSD-3-Clause AND MIT)
 
 LICENSE.BSD-3-Clause:
 
@@ -15040,7 +15040,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## muda 0.22.1(Apache-2.0 OR MIT)
+## muda 0.22.2(Apache-2.0 OR MIT)
 
 LICENSE-APACHE:
 
