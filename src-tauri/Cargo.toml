@@ -1,6 +1,6 @@
 [package]
 name = "tadcap"
-version = "1.2.5"
+version = "1.2.6"
 description = "Capture-first screenshot tool for macOS"
 authors = ["froggugugugu"]
 edition = "2021"
